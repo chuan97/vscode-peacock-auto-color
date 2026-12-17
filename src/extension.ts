@@ -10,11 +10,11 @@ import { repoName } from './repo';
 const SETTLE_MS = 500;
 
 export async function activate(context: vscode.ExtensionContext) {
-  const log = vscode.window.createOutputChannel('Repo Color', { log: true });
+  const log = vscode.window.createOutputChannel('Peacock Auto Color', { log: true });
   // Peacock reads one setting in local windows and another in remote ones.
   const [setting, backup] = vscode.env.remoteName
-    ? ['peacock.remoteColor', 'repoColor.previousRemoteColor']
-    : ['peacock.color', 'repoColor.previousColor'];
+    ? ['peacock.remoteColor', 'peacockAuto.previousRemoteColor']
+    : ['peacock.color', 'peacockAuto.previousColor'];
 
   let timer: NodeJS.Timeout | undefined;
   const applySoon = () => {

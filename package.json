@@ -1,6 +1,6 @@
 {
-  "name": "repo-color",
-  "displayName": "Repo Color",
+  "name": "peacock-auto-color",
+  "displayName": "Peacock Auto Color",
   "description": "Peacock colors, chosen for you: each git repo gets its own window color from its name, so everyone sees the same one.",
   "version": "0.2.0",
   "publisher": "chuan07",
@@ -8,7 +8,7 @@
   "icon": "icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/chuan97/vscode-repo-color.git"
+    "url": "https://github.com/chuan97/vscode-peacock-auto-color.git"
   },
   "engines": {
     "vscode": "^1.90.0"
@@ -45,14 +45,14 @@
   "main": "./out/extension.js",
   "contributes": {
     "configuration": {
-      "title": "Repo Color",
+      "title": "Peacock Auto Color",
       "properties": {
-        "repoColor.previousColor": {
+        "peacockAuto.previousColor": {
           "type": "string",
           "default": "",
           "markdownDescription": "Written by the extension: the `#peacock.color#` this workspace had before its repo's color replaced it. Changing it does nothing."
         },
-        "repoColor.previousRemoteColor": {
+        "peacockAuto.previousRemoteColor": {
           "type": "string",
           "default": "",
           "markdownDescription": "Written by the extension: the `#peacock.remoteColor#` this workspace had before its repo's color replaced it. Changing it does nothing."
