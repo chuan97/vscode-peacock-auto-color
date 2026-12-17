@@ -1,6 +1,8 @@
-# <img src="icon.png" width="34" alt=""> Peacock Auto Color
+# Peacock Auto Color
 
-_The uncompromising Peacock color picker._
+<img src="icon.png" width="72" alt="">
+
+_The deterministic, uncompromising Peacock color picker._
 
 Every git repo gets its own window color, chosen from its name, so you can tell your VS Code windows apart at a glance, and everyone with a clone sees the same color.
 

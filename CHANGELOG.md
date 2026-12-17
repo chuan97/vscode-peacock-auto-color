@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+The README's icon is bigger, below the title.
+
 ## 0.2.1
 
 The README shows the icon and explains how the color is chosen.
