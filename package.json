@@ -1,0 +1,72 @@
+{
+  "name": "peacock-repo-color",
+  "displayName": "Peacock Repo Color",
+  "description": "Peacock, with the color chosen for you: each repo's color comes from its name, so everyone gets the same one.",
+  "version": "0.1.0",
+  "publisher": "chuan07",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chuan97/peacock-repo-color.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "peacock",
+    "color",
+    "git",
+    "repository",
+    "window"
+  ],
+  "extensionDependencies": [
+    "johnpapa.vscode-peacock"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Runs git to find the repo's name."
+    },
+    "virtualWorkspaces": false
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Peacock Repo Color",
+      "properties": {
+        "peacockRepoColor.previousColor": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Written by the extension: the `#peacock.color#` this workspace had before its repo's color replaced it. Changing it does nothing."
+        },
+        "peacockRepoColor.previousRemoteColor": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Written by the extension: the `#peacock.remoteColor#` this workspace had before its repo's color replaced it. Changing it does nothing."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^7.1.2"
+  }
+}
