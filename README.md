@@ -1,6 +1,4 @@
-<p align="center"><img src="icon.png" width="128" alt=""></p>
-
-# Peacock Auto Color
+# <img src="icon.png" width="34" alt=""> Peacock Auto Color
 
 _The uncompromising Peacock color picker._
 
