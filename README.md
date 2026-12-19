@@ -10,6 +10,8 @@ It works with [Peacock](https://marketplace.visualstudio.com/items?itemName=john
 
 There's nothing to set up. Install it, and every repo you open gets its color. Peacock is installed along with it if you don't have it.
 
+> ⚠️ **Don't uninstall it from the Extensions view**, or your repos keep its colors. Run **Peacock Auto Color: Restore Previous Colors and Uninstall** from the command palette instead. [More on uninstalling](#uninstalling)
+
 ## What it does
 
 - **The name decides.** It's the last part of `origin`'s URL, so clones over SSH and HTTPS, forks and worktrees all match, whatever their folders are called. A repo without an `origin` goes by its folder's name. Two repos with the same name get the same color.
@@ -24,7 +26,9 @@ Run **Peacock Auto Color: Restore Previous Colors and Uninstall** from the comma
 
 It covers the repos you've opened since version 0.3.0, and leaves alone any whose color has changed since. In remote windows, it covers the repos on that machine.
 
-Uninstalling from the Extensions view instead leaves the colors as they are.
+If you've already uninstalled it from the Extensions view, install it again and run the command.
+
+The list of repos to restore is kept on your machine, in VS Code's storage for the extension, and isn't synced or sent anywhere.
 
 ## How the color is chosen
 

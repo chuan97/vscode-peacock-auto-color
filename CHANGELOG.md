@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1
+
+The README says up front how to uninstall.
+
 ## 0.3.0
 
 Every repo's color changes, this once: the colors are a little more saturated, and names are spread over the hues anew.
