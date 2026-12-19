@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+Corrects the README on what to do after uninstalling from the Extensions view.
+
 ## 0.3.1
 
 The README says up front how to uninstall.

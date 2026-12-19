@@ -26,7 +26,7 @@ Run **Peacock Auto Color: Restore Previous Colors and Uninstall** from the comma
 
 It covers the repos you've opened since version 0.3.0, and leaves alone any whose color has changed since. In remote windows, it covers the repos on that machine.
 
-If you've already uninstalled it from the Extensions view, install it again and run the command.
+If you've already uninstalled it from the Extensions view, install it again, open each of those repos once, and run the command.
 
 The list of repos to restore is kept on your machine, in VS Code's storage for the extension, and isn't synced or sent anywhere.
 

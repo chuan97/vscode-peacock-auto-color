@@ -2,7 +2,7 @@
   "name": "peacock-auto-color",
   "displayName": "Peacock Auto Color",
   "description": "The deterministic, uncompromising Peacock color picker: each git repo gets its own window color from its name, so everyone sees the same one.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "publisher": "chuan07",
   "license": "MIT",
   "icon": "icon.png",
