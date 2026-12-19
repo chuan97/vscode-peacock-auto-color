@@ -4,6 +4,8 @@
 
 Every repo's color changes, this once: the colors are a little more saturated, and names are spread over the hues anew.
 
+A new command, **Restore Previous Colors and Uninstall**, gives every repo back the color it had before the extension.
+
 ## 0.2.2
 
 The README's icon is bigger, below the title.

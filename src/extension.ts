@@ -1,6 +1,7 @@
 import * as vscode from 'vscode';
 import { colorFromName, formerColorFromName } from './color';
 import { repoName } from './repo';
+import { ColoredFiles } from './restore';
 
 /**
  * How long Peacock's settings must stay still before its color is put back.
@@ -16,6 +17,9 @@ export async function activate(context: vscode.ExtensionContext) {
     ? ['peacock.remoteColor', 'peacockAuto.previousRemoteColor']
     : ['peacock.color', 'peacockAuto.previousColor'];
 
+  const coloredFiles = new ColoredFiles(context.globalStorageUri.fsPath);
+  await coloredFiles.unretire();
+
   let timer: NodeJS.Timeout | undefined;
   const applySoon = () => {
     clearTimeout(timer);
@@ -25,12 +29,19 @@ export async function activate(context: vscode.ExtensionContext) {
   /** Gives Peacock the repo's color, unless it has it already. */
   async function apply() {
     try {
+      if (await coloredFiles.isRetired()) {
+        return;
+      }
       const name = await firstRepoName();
       if (name === undefined) {
         log.info('No git repo here, so the color is left alone');
         return;
       }
       const color = colorFromName(name);
+      const file = settingsFile();
+      if (file) {
+        await coloredFiles.add({ file, setting, backup, color });
+      }
       const config = vscode.workspace.getConfiguration();
       const current = config.inspect<string>(setting)?.workspaceValue;
       if (current?.toLowerCase() === color) {
@@ -51,8 +62,28 @@ export async function activate(context: vscode.ExtensionContext) {
     }
   }
 
+  /** Undoes every color, in this window's repo and all others, and leaves. */
+  async function restoreAndUninstall() {
+    clearTimeout(timer);
+    const { restored, failed } = await coloredFiles.restoreAll();
+    if (failed.length > 0) {
+      vscode.window.showErrorMessage(
+        `Peacock Auto Color is still installed, as it couldn't restore the color in ${failed.join(', ')}. Run the command again to retry.`,
+      );
+      return;
+    }
+    await vscode.commands.executeCommand(
+      'workbench.extensions.uninstallExtension',
+      context.extension.id,
+    );
+    vscode.window.showInformationMessage(
+      `Peacock Auto Color is uninstalled, and ${restored === 1 ? '1 repo has' : `${restored} repos have`} the color from before it.`,
+    );
+  }
+
   context.subscriptions.push(
     log,
+    vscode.commands.registerCommand('peacockAuto.restoreAndUninstall', restoreAndUninstall),
     { dispose: () => clearTimeout(timer) },
     vscode.workspace.onDidChangeConfiguration((event) => {
       if (event.affectsConfiguration(setting)) {
@@ -62,6 +93,16 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.workspace.onDidChangeWorkspaceFolders(applySoon),
   );
   await apply();
+}
+
+/** The file with the workspace's settings, unless it was never saved. */
+function settingsFile(): string | undefined {
+  const { workspaceFile, workspaceFolders } = vscode.workspace;
+  if (workspaceFile) {
+    return workspaceFile.scheme === 'file' ? workspaceFile.fsPath : undefined;
+  }
+  const folder = workspaceFolders?.[0].uri;
+  return folder && vscode.Uri.joinPath(folder, '.vscode', 'settings.json').fsPath;
 }
 
 /** The name of the repo of the first of the window's folders to be in one. */

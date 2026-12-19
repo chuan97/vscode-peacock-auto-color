@@ -14,9 +14,17 @@ There's nothing to set up. Install it, and every repo you open gets its color. P
 
 - **The name decides.** It's the last part of `origin`'s URL, so clones over SSH and HTTPS, forks and worktrees all match, whatever their folders are called. A repo without an `origin` goes by its folder's name. Two repos with the same name get the same color.
 - **It always wins.** It replaces any color the repo already had in Peacock, and puts its own back if you pick another. To choose colors yourself, disable this extension.
-- **Your old color is kept.** The first color it replaces is saved in the workspace's settings as `peacockAuto.previousColor`. To go back to it, disable this extension and copy it into `peacock.color`.
+- **Your old color is kept.** The first color it replaces is saved in the workspace's settings as `peacockAuto.previousColor`. The command below brings it back.
 - **Peacock does the painting.** Its settings for which parts of the window to color, and how, work as usual.
 - **Folders outside a git repo are left alone.**
+
+## Uninstalling
+
+Run **Peacock Auto Color: Restore Previous Colors and Uninstall** from the command palette. Every repo gets back the color it had before this extension, or none if it had none, and the extension uninstalls itself. Peacock stays. Repos that aren't open change the next time you open them.
+
+It covers the repos you've opened since version 0.3.0, and leaves alone any whose color has changed since. In remote windows, it covers the repos on that machine.
+
+Uninstalling from the Extensions view instead leaves the colors as they are.
 
 ## How the color is chosen
 
