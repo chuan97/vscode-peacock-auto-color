@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import * as vscode from 'vscode';
 import { colorFromName, formerColorFromName } from './color';
 import { repoName } from './repo';
@@ -81,8 +83,31 @@ export async function activate(context: vscode.ExtensionContext) {
     );
   }
 
+  // Once uninstalled, the extension still runs in the open windows until they
+  // reload, and VS Code doesn't start or tell it when it's installed again. Its
+  // list of installed extensions does. If that's not where it was, as in a
+  // profile, the colors come back on the next reload.
+  const extensionsFolder = dirname(context.extensionPath);
+  const installedList = vscode.workspace.createFileSystemWatcher(
+    new vscode.RelativePattern(vscode.Uri.file(extensionsFolder), 'extensions.json'),
+  );
+  let uninstalled = false;
+  const checkInstalled = async () => {
+    const installed = await isInstalled(join(extensionsFolder, 'extensions.json'), context.extension.id);
+    if (installed && uninstalled) {
+      await coloredFiles.unretire();
+      applySoon();
+    }
+    if (installed !== undefined) {
+      uninstalled = !installed;
+    }
+  };
+  installedList.onDidChange(checkInstalled);
+  installedList.onDidCreate(checkInstalled);
+
   context.subscriptions.push(
     log,
+    installedList,
     vscode.commands.registerCommand('peacockAuto.restoreAndUninstall', restoreAndUninstall),
     { dispose: () => clearTimeout(timer) },
     vscode.workspace.onDidChangeConfiguration((event) => {
@@ -93,6 +118,16 @@ export async function activate(context: vscode.ExtensionContext) {
     vscode.workspace.onDidChangeWorkspaceFolders(applySoon),
   );
   await apply();
+}
+
+/** Whether VS Code's list has the extension, or undefined if it can't be read. */
+async function isInstalled(list: string, id: string): Promise<boolean | undefined> {
+  try {
+    const extensions: { identifier: { id: string } }[] = JSON.parse(await readFile(list, 'utf8'));
+    return extensions.some((one) => one.identifier.id.toLowerCase() === id.toLowerCase());
+  } catch {
+    return undefined;
+  }
 }
 
 /** The file with the workspace's settings, unless it was never saved. */

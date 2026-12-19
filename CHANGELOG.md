@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+Installing the extension again after restoring the colors brings its colors back at once, without reloading the window.
+
 ## 0.3.2
 
 Corrects the README on what to do after uninstalling from the Extensions view.
