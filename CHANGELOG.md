@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+Every repo's color changes, this once: the colors are a little more saturated, and names are spread over the hues anew.
+
 ## 0.2.2
 
 The README's icon is bigger, below the title.

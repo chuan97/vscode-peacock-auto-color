@@ -8,17 +8,29 @@
  * as strong as the others.
  */
 const LIGHTNESS = 0.72;
-const CHROMA = 0.12;
+const CHROMA = 0.135;
+
+/** Where the hash starts, which decides how names spread over the hues. */
+const SEED = 870157543n;
 
 /** `#rrggbb` for a name, whose hash picks the hue. Case doesn't matter. */
 export function colorFromName(name: string): string {
-  return oklchToHex(LIGHTNESS, CHROMA, Number(hash(name.toLowerCase()) % 360n));
+  return color(name, SEED, CHROMA);
 }
 
-function hash(text: string): bigint {
+/** The color a name had before 0.3.0. */
+export function formerColorFromName(name: string): string {
+  return color(name, 0n, 0.12);
+}
+
+function color(name: string, seed: bigint, chroma: number): string {
+  return oklchToHex(LIGHTNESS, chroma, Number(hash(name.toLowerCase(), seed) % 360n));
+}
+
+function hash(text: string, seed: bigint): bigint {
   const u64 = (n: bigint) => BigInt.asUintN(64, n);
   // FNV-1a.
-  let h = 0xcbf29ce484222325n;
+  let h = 0xcbf29ce484222325n ^ seed;
   for (const byte of new TextEncoder().encode(text)) {
     h = u64((h ^ BigInt(byte)) * 0x100000001b3n);
   }

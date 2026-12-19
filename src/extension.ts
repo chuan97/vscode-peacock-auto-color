@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { colorFromName } from './color';
+import { colorFromName, formerColorFromName } from './color';
 import { repoName } from './repo';
 
 /**
@@ -38,7 +38,9 @@ export async function activate(context: vscode.ExtensionContext) {
       }
       // Only the first color replaced is kept: it's the one from before the
       // extension, which later attempts to change the color mustn't overwrite.
-      if (current && !config.inspect<string>(backup)?.workspaceValue) {
+      // Nor is it one the extension itself gave the repo, before 0.3.0.
+      const chosen = current && current.toLowerCase() !== formerColorFromName(name);
+      if (chosen && !config.inspect<string>(backup)?.workspaceValue) {
         await config.update(backup, current, vscode.ConfigurationTarget.Workspace);
       }
       await config.update(setting, color, vscode.ConfigurationTarget.Workspace);
